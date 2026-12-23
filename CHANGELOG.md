@@ -2,6 +2,23 @@
 
 Semver: **patch** = texto/exemplo · **minor** = regra ou seção nova · **major** = muda convenção já adotada pelos consumidores.
 
+## v1.13.0 — 2026-12-23
+
+### Adicionado
+- **Paginação por cursor.** Entram no scaffold `useCursorPagination`, `CursorPaginationBar` e
+  `locales/pagination.json`, tirados do Medispace, onde paginam nove listagens em produção. Em
+  `repositories.md`, nova seção "Lista que o servidor pagina":
+  - o contrato `{ items, nextToken, prevToken, total }`;
+  - o cursor opaco, descartado quando o filtro muda;
+  - total e soma vindos do resumo do servidor;
+  - exportação que percorre tudo;
+  - o cuidado com o `VDataTableServer`;
+  - a escolha entre navegar por página e a rolagem infinita, registrada pelo projeto.
+- **`useOperationFeedback` no scaffold.** É o código da convenção que `feedback.md` já descrevia: a
+  mensagem resolvida pelo `code` do erro, com guarda `te()` e o escopo nu como reserva.
+- A barra usa `surface-light`, token de fábrica do Vuetify, no lugar do token próprio do Medispace,
+  para funcionar em qualquer tema.
+
 ## v1.12.0 — 2026-09-12
 
 ### Adicionado

@@ -1,0 +1,11 @@
+{
+  "common": {
+    "pagination": {
+      "showing": "Exibindo {from}–{to} de {total}",
+      "empty": "Nenhum registro",
+      "per_page": "Por página",
+      "previous": "Anterior",
+      "next": "Próxima"
+    }
+  }
+}
