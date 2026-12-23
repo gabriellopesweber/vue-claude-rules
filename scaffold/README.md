@@ -29,11 +29,15 @@ Depois de adotar, registre no `.claude/rules/project/catalog-composables.md` —
 | `components/ui/GlobalSnackbar.vue` | `feedback.md` | `useSnackbar` | montar 1x no `App.vue` |
 | `components/ui/GlobalAlertStack.vue` | `feedback.md` | `useAlertManager`, store `ui` | montar 1x no `App.vue` |
 | `components/ui/InlineAlert.vue` | `feedback.md` | — | — |
+| `composables/core/useCursorPagination.js` | `repositories.md` (lista paginada pelo servidor) | `vue` | — |
+| `components/ui/CursorPaginationBar.vue` | `repositories.md` | `vue-i18n`, `vuetify`, `locales/pagination.json` | `testPrefix` por consumidor |
+| `locales/pagination.json` | `repositories.md` | `vue-i18n` | mensagens em pt-BR |
+| `composables/core/useOperationFeedback.js` | `feedback.md` (mensagem pelo `code`) | `vue-i18n`, `useSnackbar` | — |
 | `skills/SKILL.template.md` | `skills.md` | — | não se copia à mão: `npx vue-claude-rules skill "<o que se pede>"` |
 
 ## Adote sob demanda, não em bloco
 
-Copiar as 22 peças num projeto que precisa de duas é o oposto do que `dry.md` prega. O gatilho de cada uma:
+Copiar as 27 peças num projeto que precisa de duas é o oposto do que `dry.md` prega. O gatilho de cada uma:
 
 - **`useAsync`** — quando o segundo lugar repetir `loading` + `try/catch` + toast de erro.
 - **`useSnackbar` + `GlobalSnackbar`** — no primeiro "salvo com sucesso".
@@ -41,6 +45,10 @@ Copiar as 22 peças num projeto que precisa de duas é o oposto do que `dry.md` 
 - **`useValidation` + `validations/`** — quando as regras de campo começarem a repetir entre formulários. Um formulário só não justifica.
 - **`useAppTheme` + `stores/ui`** — quando houver dark/light de verdade.
 - **`test-utils/withSetup`** — quando testar um composable com `onMounted`/`onUnmounted` ou watcher `pre`.
+- **`useCursorPagination` + `CursorPaginationBar`**: na primeira lista que o servidor pagina por
+  cursor (`{ items, nextToken, prevToken, total }`). Lista pequena que chega inteira não precisa.
+- **`useOperationFeedback`**: quando a segunda tela precisar escolher a mensagem pelo `code` do
+  erro, ou quando uma recusa tiver que chegar com redação própria.
 - **`skills/SKILL.template.md`** — quando o **mesmo** procedimento de vários passos for pedido pela
   segunda vez. Na primeira não é procedimento, é uma tarefa. O gerador
   (`npx vue-claude-rules skill "<o que se pede>"`) escreve o esqueleto no lugar certo; o critério de
@@ -56,6 +64,9 @@ GlobalAlertStack  → useAlertManager + pinia (store ui, para alertPosition)
 GlobalSnackbar    → useSnackbar
 InlineAlert       → nada
 withSetup         → vue + jsdom no Vitest
+useCursorPagination  → vue
+CursorPaginationBar  → vue-i18n + vuetify + locales/pagination.json
+useOperationFeedback → vue-i18n + useSnackbar
 SKILL.template    → nada (é markdown; o destino é .claude/skills/, não src/)
 ```
 
